@@ -278,7 +278,7 @@ def generate_historical_metrics(client, customer_id, language, keyword_list, geo
     keyword_plan_idea_service = client.get_service("KeywordPlanIdeaService")
     request = client.get_type("GenerateKeywordHistoricalMetricsRequest")
     request.customer_id = customer_id
-    request.keywords = keyword_list
+    request.keywords.extend(keyword_list)
     # Geo target constant 2840 is for USA.
     #First, convert the geotarget values into the proper codes:
     geo_targeting_ids = convert_geotarget_values(geo_targeting_status)

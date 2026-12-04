@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-KJ2F564');</script>
+    <!-- End Google Tag Manager -->
+    <script src="{{ url_for('static', filename='js_scripts.js') }}"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NPM Ad Group Ideas Tool</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.0.3/dist/tailwind.min.css" rel="stylesheet">
+    <style>
+        .spinner-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 50;
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .spinner {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .spinner img {
+            width: 64px;
+            height: 64px;
+            animation: spin 1s linear infinite;
+        }
+
+        .spinner-text {
+            color: white;
+            font-size: 1rem;
+            text-align: center;
+            margin-top: 5px;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+        table tr:nth-of-type(even) {
+            background-color: #c8d8fa;
+        }
+        th.keyword {
+            width: 40%;
+        }
+
+        th.volume {
+            width: 30%;
+        }
+
+        th.clicks {
+            width: 30%;
+        }
+    </style>
+    <link rel="shortcut icon" href="{{ url_for('static', filename='favicon.ico') }}">
+</head>
+<body class="bg-gray-100 p-10">
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KJ2F564"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    <div id="loading-spinner" class="spinner-overlay">
+      <div class="spinner">
+        <img src="static/images/NonprofitMegaphoneIcon.png" alt="Loading Spinner">
+      </div>
+    </div>
+    <div class="spinner-text">
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            <p class="text-red-600">{{ messages[0] }}</p>
+          {% endif %}
+        {% endwith %}
+      </div>
+
+    <h1 class="text-4xl font-semibold mb-4">NPM Ad Group Ideas Tool (Chet)</h1>
+    <h2 class="text-2xl mb-3">Enter A Keyword To Generate Ad Groups</h2>
+    <div class="flex">
+        <div class="mr-4">
+            <input type="text" id="input_keyword" class="border p-2 w-full mb-2" placeholder="Enter a concise keyword." required onkeydown="if (event.keyCode == 13) sendKeyword();">
+            <button onclick="sendKeyword()" class="bg-blue-500 hover:bg-blue-600 text-white p-2 rounded">Generate Keywords</button>
+        <p class="text-2xl mb-3">History</p>
+        <ol class="list-decimal list-inside">
+            {% for item in history %}
+                <li class="text-blue-600">{{ item }}</li>
+<!--Runs Search as Link Click                <a href="javascript:void(0);" onclick="sendKeyword('{{ item }}')">{{ item }}</a>-->
+            {% endfor %}
+        </ol>
+        </div>
+        <div>
+            <textarea id="keywords" name="keywords" rows="21" cols="30">{{ keyword_names|join('\n') }}</textarea>
+            <div class="mt-2">
+                <button onclick="copyToClipboard('keywords')" class="bg-green-500 hover:bg-green-600 text-white p-2 rounded">Copy</button>
+            </div>
+        </div>
+        <div class="ml-4">
+            <table class="min-w-max w-full">
+                <tr>
+                    <th class="keyword">Keyword</th>
+                    <th class="volume">Volume</th>
+                    <th class="clicks">Total Monthly Clicks</th>
+                </tr>
+                {% for keyword in keywords %}
+                    <tr>
+                        <td>{{ keyword.name }}</td>
+                        <td class="text-center">{{ keyword.volume }}</td>
+                        <td class="text-center">{{ keyword.clicks }}</td>
+                    </tr>
+                {% endfor %}
+            </table>
+        </div>
+    </div>
+    <div class="text-center mt-8">
+        <h2 class="text-2xl">Feedback</h2>
+        <a href="https://docs.google.com/document/d/1JvI2zDpBtk8tlIXWA3IC7VGTx-6nfKPjulqFU7Nb4aA/edit?usp=sharing" class="text-blue-500 hover:underline">Have feedback for Nick? Please put it on this form!</a>
+    </div>
+</body>
+</html>
+
+
