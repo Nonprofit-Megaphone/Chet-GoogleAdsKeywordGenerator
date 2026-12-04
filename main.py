@@ -28,6 +28,8 @@ app.secret_key = secret_key
 openai.api_key = open_ai_key
 model = "gpt-4o" #directs what GPT model to use.
 
+chunk_threshold = 45
+
 
 @app.before_request
 def set_default_session_variables():
@@ -377,7 +379,7 @@ def scrape_suggest(url):
     #Feed text into AI Prompt.
     #Have AI generate list of 20 Ad Group Ideas.
     keywords = generate_from_scrape(page_text)
-    print(f"Debug: {keywords}")
+    # print(f"Debug: {keywords}")
 
     return keywords
 
@@ -423,7 +425,7 @@ def custom_keywords():
                     custom_keywords = remove_numbers(scrape_suggest(keyword))
                 elif url_idea_engine == "googlekeywordplanner":
                     custom_keywords = kw_ideas(client, "9136996873", str(keyword))
-            if len(keyword) > 30:  # This indicates a text chunk, so handle it differently
+            if len(keyword) > chunk_threshold:  # This indicates a text chunk, so handle it differently
                 input_is_chunk = True
                 input_type = "chunk"
                 print("Debug: Input is chunk.")
@@ -456,12 +458,12 @@ def custom_keywords():
 
             # This ensures that entries with commas are treated as single entries
             quoted_keywords = ['"{}"'.format(kw) for kw in cleaned_list]
-            print("Debug 440: ", cleaned_list)
+            # print("Debug 440: ", cleaned_list)
 
             # Now join the items, they're safely quoted
             list_as_str = ", ".join(quoted_keywords)
 
-            print("Debug 444:", list_as_str)
+            # print("Debug 444:", list_as_str)
 
             kw_objects = kw_obj_constructor(list_as_str, cleaned_list)
             sorted_kw_objects = sorted(kw_objects, key=lambda x: x.volume if x.volume is not None else 0, reverse=True)

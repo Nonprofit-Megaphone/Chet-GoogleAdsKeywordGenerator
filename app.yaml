@@ -1,4 +1,5 @@
 runtime: python311
+instance_class: F4
 
 error_handlers:
   - file: error_page.html

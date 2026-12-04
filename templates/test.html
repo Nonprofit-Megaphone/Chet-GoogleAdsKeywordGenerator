@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Keyword Page</title>
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Keywords</h2>
+<div>
+    <label for="keywords">Keywords:</label><br>
+    <textarea id="keywords" name="keywords" rows="4" cols="50" readonly>{{ keyword_names|join('\n') }}</textarea>
+</div>
+
+<h2>Keyword Volume</h2>
+<table>
+    <tr>
+        <th>Keyword</th>
+        <th>Volume</th>
+    </tr>
+    {% for keyword in keywords %}
+        <tr>
+            <td>{{ keyword.name }}</td>
+            <td>{{ keyword.volume }}</td>
+        </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>
