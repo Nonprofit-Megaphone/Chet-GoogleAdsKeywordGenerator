@@ -512,7 +512,10 @@ def generate_targeted_keywords():
         tight_kw = remove_numbers(extract_keywords(tight_kw)) #Use RegEx to extract the keywords into a list. Then clean them of numbers if necessary
         if og_keyword not in tight_kw:
             tight_kw.append(og_keyword)
-        history = session["history"]
+        # session["history"] is only populated by add_to_history(), which this route
+        # never calls. Opening /targeted_keywords directly -- a bookmark or a shared link,
+        # rather than the form -- used to raise KeyError and return a 500.
+        history = session.get("history", [])
         # print(f"Debug: {tight_kw}")
 
         # for item in tight_kw:
