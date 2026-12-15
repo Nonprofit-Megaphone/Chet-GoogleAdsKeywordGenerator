@@ -1,3 +1,27 @@
+!! BEFORE YOU DEPLOY -- READ THIS !!
+
+This app imports from keys.py in four places (main.py, googleKeywordPlannerAPI.py,
+scraper.py, spyFuAPI.py). keys.py is gitignored, so it is NOT in a fresh clone,
+and .gcloudignore does not re-add it.
+
+Running either command below from a clean clone uploads an app with no keys.py.
+It will fail to start with ModuleNotFoundError and the tool will go down.
+
+Copy keys.example.py to keys.py and fill it in FIRST.
+
+If you ever lose keys.py, it can be recovered from the live deployment while a
+version is still serving:
+
+  gcloud app versions describe stable --service=default \
+    --project=npm-ad-keyword-tool --format=json
+
+Take deployment.files['keys.py'].sourceUrl, swap the
+https://storage.googleapis.com/ prefix for gs://, and gcloud storage cp it down.
+This works only until App Engine ages out that version's staged source --
+npm_seo_tools has already lost its copy that way.
+
+Deploy to dev with --no-promote and smoke-test before promoting to stable.
+
 gcloud config get-value project
 
 gcloud config set project npm-ad-keyword-tool
